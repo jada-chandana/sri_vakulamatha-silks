@@ -6,7 +6,13 @@ import "./checkout.css";
 const money = (n) =>
   "₹" + Number(n || 0).toLocaleString("en-IN");
 
-function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
+function CheckoutPage({
+  cart = [],
+  total = 0,
+  onPlaceOrder,
+  onBack,
+  placingOrder = false,
+}) {
   const [customer, setCustomer] = useState({
     name: "",
     phone: "",
@@ -36,13 +42,15 @@ function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
 
   const handleImageError = (e) => {
     e.currentTarget.style.display = "none";
-    e.currentTarget.parentElement.classList.add("checkout-image-error");
+    e.currentTarget.parentElement.classList.add(
+      "checkout-image-error"
+    );
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!cart.length) return;
+    if (!cart.length || placingOrder) return;
 
     onPlaceOrder({
       customer,
@@ -56,7 +64,12 @@ function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
     <section className="checkout-page">
       <div className="checkout-container">
 
-        <button type="button" className="back-link" onClick={onBack}>
+        <button
+          type="button"
+          className="back-link"
+          onClick={onBack}
+          disabled={placingOrder}
+        >
           <ArrowLeft size={16} />
           Back to shopping bag
         </button>
@@ -71,7 +84,10 @@ function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
 
         <div className="checkout-layout">
 
-          <form className="checkout-form" onSubmit={handleSubmit}>
+          <form
+            className="checkout-form"
+            onSubmit={handleSubmit}
+          >
             <h2>Delivery Details</h2>
 
             <input
@@ -81,6 +97,7 @@ function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
               onChange={handleChange}
               autoComplete="name"
               required
+              disabled={placingOrder}
             />
 
             <input
@@ -93,6 +110,7 @@ function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
               onChange={handleChange}
               autoComplete="tel"
               required
+              disabled={placingOrder}
             />
 
             <textarea
@@ -102,6 +120,7 @@ function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
               onChange={handleChange}
               autoComplete="street-address"
               required
+              disabled={placingOrder}
             />
 
             <div className="checkout-input-row">
@@ -112,6 +131,7 @@ function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
                 onChange={handleChange}
                 autoComplete="address-level2"
                 required
+                disabled={placingOrder}
               />
 
               <input
@@ -123,25 +143,35 @@ function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
                 onChange={handleChange}
                 autoComplete="postal-code"
                 required
+                disabled={placingOrder}
               />
             </div>
 
             <h2>Payment Method</h2>
 
             <div className="cod-option">
-              <input type="radio" checked readOnly />
+              <input
+                type="radio"
+                checked
+                readOnly
+              />
+
               <div>
                 <strong>Cash on Delivery</strong>
-                <small>Pay when your order is delivered.</small>
+                <small>
+                  Pay when your order is delivered.
+                </small>
               </div>
             </div>
 
             <button
               type="submit"
               className="btn btn-maroon full place-order-btn"
-              disabled={!cart.length}
+              disabled={!cart.length || placingOrder}
             >
-              Place Order · {money(total)}
+              {placingOrder
+                ? "Placing Order..."
+                : `Place Order · ${money(total)}`}
             </button>
 
             <p className="checkout-secure">
@@ -155,13 +185,18 @@ function CheckoutPage({ cart = [], total = 0, onPlaceOrder, onBack }) {
 
             {cart.map((item) => {
               const quantity = getQuantity(item);
-              const name = item.name || item.product?.name || "Saree";
-              const price = Number(item.price ?? item.product?.price ?? 0);
+              const name =
+                item.name || item.product?.name || "Saree";
+              const price = Number(
+                item.price ?? item.product?.price ?? 0
+              );
               const image = getImage(item);
 
               return (
-                <div className="checkout-item" key={item.id || item.productId}>
-
+                <div
+                  className="checkout-item"
+                  key={item.id || item.productId}
+                >
                   <div className="checkout-image-wrapper">
                     {image && (
                       <img

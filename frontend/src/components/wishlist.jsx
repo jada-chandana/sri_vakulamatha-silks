@@ -23,6 +23,10 @@ function Wishlist({
     onProductClick?.(item);
   };
 
+  const handleRemove = (item) => {
+    onRemove?.(item);
+  };
+
   const handleImageError = (event) => {
     event.currentTarget.style.display = "none";
     event.currentTarget.parentElement.classList.add("has-image-error");
@@ -93,7 +97,10 @@ function Wishlist({
 
             <div className="wishlist-grid">
               {items.map((item) => (
-                <article className="wishlist-card" key={item.id}>
+                <article
+                  className="wishlist-card"
+                  key={`${item.source || "local"}-${item.id}`}
+                >
 
                   <div className="wishlist-image-wrapper">
 
@@ -129,7 +136,7 @@ function Wishlist({
 
                     <button
                       className="wishlist-remove-btn"
-                      onClick={() => onRemove(item.id)}
+                      onClick={() => handleRemove(item)}
                       aria-label={`Remove ${item.name} from wishlist`}
                       title="Remove from wishlist"
                     >
@@ -166,7 +173,7 @@ function Wishlist({
 
                     <button
                       className="wishlist-add-btn"
-                      onClick={() => onAddToCart(item)}
+                      onClick={() => onAddToCart?.(item)}
                     >
                       <ShoppingCart size={16} />
                       ADD TO BAG
@@ -174,7 +181,7 @@ function Wishlist({
 
                     <button
                       className="wishlist-remove-text"
-                      onClick={() => onRemove(item.id)}
+                      onClick={() => handleRemove(item)}
                     >
                       <Trash2 size={14} />
                       Remove

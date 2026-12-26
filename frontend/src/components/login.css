@@ -203,3 +203,42 @@
     font-size: 37px;
   }
 }
+
+.auth-forgot {
+  display: flex;
+  justify-content: flex-end;
+  margin: -8px 0 18px;
+}
+
+.auth-forgot button {
+  background: none;
+  border: none;
+  color: #922d42;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.auth-forgot button:hover {
+  color: #bd8b42;
+  text-decoration: underline;
+}
+
+.auth-success {
+  color: #237a45;
+  font-size: 13px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.auth-error {
+  color: #c0392b;
+  font-size: 13px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.auth-field input {
+  width: 100%;
+}
